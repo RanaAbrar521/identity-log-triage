@@ -1,0 +1,9 @@
+{
+  "failure_window_seconds": 300,
+  "failure_threshold": 5,
+  "spray_window_seconds": 300,
+  "spray_user_threshold": 5,
+  "success_window_seconds": 900,
+  "success_failure_threshold": 3,
+  "evidence_limit": 20
+}

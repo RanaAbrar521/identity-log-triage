@@ -1,0 +1,12 @@
+{"timestamp":"2026-01-15T10:00:00Z","user":"alex@example.test","source_ip":"192.0.2.10","outcome":"failure","provider":"demo","event_id":"demo-001"}
+{"timestamp":"2026-01-15T10:01:00Z","user":"alex@example.test","source_ip":"192.0.2.10","outcome":"failure","provider":"demo","event_id":"demo-002"}
+{"timestamp":"2026-01-15T10:02:00Z","user":"alex@example.test","source_ip":"192.0.2.10","outcome":"failure","provider":"demo","event_id":"demo-003"}
+{"timestamp":"2026-01-15T10:03:00Z","user":"alex@example.test","source_ip":"192.0.2.10","outcome":"failure","provider":"demo","event_id":"demo-004"}
+{"timestamp":"2026-01-15T10:04:00Z","user":"alex@example.test","source_ip":"192.0.2.10","outcome":"failure","provider":"demo","event_id":"demo-005"}
+{"timestamp":"2026-01-15T10:04:30Z","user":"alex@example.test","source_ip":"198.51.100.20","outcome":"success","provider":"demo","event_id":"demo-006"}
+{"timestamp":"2026-01-15T11:00:00Z","user":"casey@example.test","source_ip":"203.0.113.7","outcome":"failure","provider":"demo","event_id":"demo-007"}
+{"timestamp":"2026-01-15T11:00:20Z","user":"drew@example.test","source_ip":"203.0.113.7","outcome":"failure","provider":"demo","event_id":"demo-008"}
+{"timestamp":"2026-01-15T11:00:40Z","user":"emery@example.test","source_ip":"203.0.113.7","outcome":"failure","provider":"demo","event_id":"demo-009"}
+{"timestamp":"2026-01-15T11:01:00Z","user":"frankie@example.test","source_ip":"203.0.113.7","outcome":"failure","provider":"demo","event_id":"demo-010"}
+{"timestamp":"2026-01-15T11:01:20Z","user":"gray@example.test","source_ip":"203.0.113.7","outcome":"failure","provider":"demo","event_id":"demo-011"}
+{"timestamp":"2026-01-15T12:00:00Z","user":"service@example.test","source_ip":"192.0.2.50","event_code":4624,"provider":"windows-demo","event_id":"demo-012"}
