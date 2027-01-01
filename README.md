@@ -59,6 +59,8 @@ Create the `reports` directory first. An existing output report is atomically re
 
 The default is `--fail-on high`. Use `--fail-on medium` to fail on any finding or `--fail-on none` when generating a report interactively. The last option never suppresses input errors. A nonzero finding exit code still writes the report.
 
+JSON and Markdown reports now show the observed UTC time range, login outcome counts, and per-provider time ranges and counts, using accepted events after deduplication. An empty input has no observed range and is explicitly flagged in Markdown. These observations do not establish that logging was continuous or complete. See the [report contract](docs/input-contract.md#report-coverage).
+
 Invalid input stops analysis by default. With `--skip-invalid`, valid records are analyzed, the report is marked incomplete, and the exit code remains `2`. Line-size and record-limit violations always stop the run.
 
 ## Rules
@@ -85,7 +87,7 @@ See [detection design](docs/detection-design.md) for the pipeline, complexity an
 
 ## Validation and scope
 
-The repository includes 48 automated tests covering time-zone equivalence, exact window boundaries, reordered events, duplicates, identifier conflicts, invalid input, provider isolation, evidence truncation, output handling and Markdown escaping. They passed locally on Python 3.12. The GitHub Actions workflow is configured for Python 3.11, 3.12 and 3.13; its live results are available in the repository's Actions tab after publication.
+The repository includes automated tests covering time-zone equivalence, exact window boundaries, reordered events, duplicates, identifier conflicts, invalid input, provider isolation, evidence truncation, output handling and Markdown escaping. The initial 48 tests passed locally on Python 3.12. Coverage regressions additionally check empty inputs, partial input, duplicate records, provider isolation, and the reproducible sample report. The GitHub Actions workflow is configured for Python 3.11, 3.12 and 3.13; its live results are available in the repository's Actions tab after publication.
 
 No detection-rate, false-positive-rate or production-readiness claim is made. The fixtures are synthetic and no customer, employer or organizational logs are included.
 

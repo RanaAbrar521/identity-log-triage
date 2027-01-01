@@ -33,6 +33,10 @@ Events sort by UTC timestamp, with failures before successes at equal timestamps
 
 Original line numbers remain attached to the evidence. Moving lines in a file changes those references but not the normalized event IDs or rule decisions.
 
+## Observed coverage
+
+The report aggregates accepted events once, maintaining overall and per-provider earliest/latest timestamps and success/failure counts. Provider rows sort by name; the aggregation is independent of event ordering and adds O(n + p log p) time and O(p) working state for p observed providers. It never infers missing intervals or actual collection completeness. Existing findings and rule decisions are unchanged.
+
 ## Resource handling
 
 The loader bounds each line and the number of nonblank records. Sorting uses `O(n log n)` time. Per-record window maintenance is amortized `O(n)` across the three rule families. Source-account counters avoid scanning every prior failure just to count distinct accounts. Constructing a finding also visits its contributing window to produce a stable ID; reported evidence is capped by configuration. Memory is `O(n)` for accepted events and state, plus emitted findings.

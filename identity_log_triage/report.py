@@ -4,13 +4,14 @@ from dataclasses import asdict
 from typing import Any
 
 from . import __version__
+from .coverage import observed_coverage
 from .models import Config, Finding
 from .normalize import LoadedEvents
 
 
 def build_report(loaded: LoadedEvents, findings: list[Finding], config: Config, input_name: str) -> dict[str, Any]:
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "tool": {"name": "identity-log-triage", "version": __version__},
         "input": input_name,
         "complete": loaded.invalid_records == 0,
@@ -23,6 +24,7 @@ def build_report(loaded: LoadedEvents, findings: list[Finding], config: Config, 
             "high": sum(f.severity == "high" for f in findings),
             "medium": sum(f.severity == "medium" for f in findings),
         },
+        "observed_coverage": observed_coverage(loaded.events),
         "config": asdict(config),
         "diagnostics": loaded.diagnostics,
         "diagnostics_truncated": loaded.invalid_records > len(loaded.diagnostics),
@@ -45,8 +47,29 @@ def markdown_report(report: dict[str, Any]) -> str:
         f"Analysis complete: {'yes' if report['complete'] else 'no, invalid records were skipped'}.", "",
         "| Measure | Count |", "| --- | ---: |",
         *[f"| {_escape(key.replace('_', ' '))} | {value} |" for key, value in summary.items()],
-        "", report["interpretation"], "", "## Findings", "",
+        "", report["interpretation"], "", "## Observed event coverage", "",
     ]
+    coverage = report["observed_coverage"]
+    lines.extend([
+        "Counts and time ranges describe accepted, deduplicated events only; "
+        "they do not establish complete log collection.", "",
+        f"Successful logins: {coverage['successes']}  ",
+        f"Failed logins: {coverage['failures']}", "",
+    ])
+    if coverage["first_seen"] is None:
+        lines.extend(["No accepted events: no activity window or security conclusion can be established.", ""])
+    else:
+        lines.extend([
+            f"Observed range (UTC): {_escape(coverage['first_seen'])} to {_escape(coverage['last_seen'])}", "",
+            "| Provider | First seen (UTC) | Last seen (UTC) | Successes | Failures |",
+            "| --- | --- | --- | ---: | ---: |",
+        ])
+        for row in coverage["providers"]:
+            lines.append("| " + " | ".join(_escape(row[field]) for field in (
+                "provider", "first_seen", "last_seen", "successes", "failures"
+            )) + " |")
+        lines.append("")
+    lines.extend(["## Findings", ""])
     if not report["findings"]:
         lines.extend(["No configured rule crossed its threshold in the accepted records.", ""])
     for finding in report["findings"]:

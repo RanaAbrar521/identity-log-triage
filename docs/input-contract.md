@@ -41,3 +41,9 @@ Windows events without a meaningful source address or account must be handled in
 Strict mode stops at the first invalid record and writes no new report. `--skip-invalid` keeps valid records, records up to 20 diagnostics, and marks coverage incomplete. It returns exit code `2` even if `--fail-on none` is set. Oversized lines or excessive input always stop, because continuing would defeat the resource limits.
 
 An empty input is accepted and produces zero events and findings. This establishes only that there was nothing to analyze.
+
+## Report coverage
+
+JSON report schema `1.1` adds an `observed_coverage` object; existing summary, findings and diagnostic fields are unchanged. It contains `first_seen` and `last_seen` UTC timestamps (both null when no events are accepted), integer `successes` and `failures`, and a `providers` array sorted by provider name. Each provider row contains its name, first and last observed timestamps, and outcome counts. An empty array means no provider was observed. Totals and provider rows count normalized records after deduplication, excluding skipped invalid records; they do not count findings.
+
+Markdown presents the same observations and explicitly warns when no events were accepted. The existing `complete` flag and exit codes are unchanged: a syntactically valid empty input can still return 0, and skipped invalid records still return 2. Neither the flag nor the earliest/latest observed timestamps prove that the underlying export contains every event, that there are no gaps, or that clocks are accurate. Compare the observations with your expected source and collection interval before interpreting findings.
