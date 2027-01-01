@@ -16,6 +16,20 @@ Analysis complete: yes.
 
 Findings identify patterns for investigation. They do not establish account compromise. Missing events and shared addresses can change the result.
 
+## Observed event coverage
+
+Counts and time ranges describe accepted, deduplicated events only; they do not establish complete log collection.
+
+Successful logins: 2  
+Failed logins: 10
+
+Observed range (UTC): 2026-01-15T10:00:00Z to 2026-01-15T12:00:00Z
+
+| Provider | First seen (UTC) | Last seen (UTC) | Successes | Failures |
+| --- | --- | --- | ---: | ---: |
+| demo | 2026-01-15T10:00:00Z | 2026-01-15T11:01:20Z | 1 | 10 |
+| windows-demo | 2026-01-15T12:00:00Z | 2026-01-15T12:00:00Z | 1 | 0 |
+
 ## Findings
 
 ### ILT-001: Repeated login failures
